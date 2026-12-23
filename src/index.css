@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+:root {
+  --to-bg: #141418;
+  --to-surface: #1b1b21;
+  --to-surface-2: #22222a;
+  --to-border: rgba(255, 255, 255, 0.065);
+  --to-text: #f3f4f6;
+  --to-muted: #9ca3af;
+  --to-accent: #f97316;
+  --to-shadow-dark: rgba(0, 0, 0, 0.55);
+  --to-shadow-light: rgba(255, 255, 255, 0.045);
+}
+
+.theme-light {
+  --to-bg: #eceef3;
+  --to-surface: #e6e9f0;
+  --to-surface-2: #dde1eb;
+  --to-border: rgba(0, 0, 0, 0.06);
+  --to-text: #18181b;
+  --to-muted: #52525b;
+  --to-shadow-dark: rgba(163, 177, 198, 0.55);
+  --to-shadow-light: rgba(255, 255, 255, 0.85);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    font-family: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, "Inter", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+}
+
+/* Soft Neumorphic Surfaces */
+.neu-card {
+  background: var(--to-surface);
+  border: 1px solid var(--to-border);
+  box-shadow:
+    6px 6px 14px var(--to-shadow-dark),
+    -4px -4px 10px var(--to-shadow-light);
+}
+
+.neu-inset {
+  background: var(--to-surface-2);
+  border: 1px solid var(--to-border);
+  box-shadow:
+    inset 3px 3px 7px var(--to-shadow-dark),
+    inset -2px -2px 6px var(--to-shadow-light);
+}
+
+.neu-btn {
+  background: var(--to-surface);
+  border: 1px solid var(--to-border);
+  box-shadow:
+    4px 4px 10px var(--to-shadow-dark),
+    -3px -3px 8px var(--to-shadow-light);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.neu-btn:active {
+  box-shadow:
+    inset 3px 3px 6px var(--to-shadow-dark),
+    inset -2px -2px 5px var(--to-shadow-light);
+  transform: scale(0.98);
+}
+
+/* Custom sleek scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.22);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(249, 115, 22, 0.55);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Smart Yoga AI theme tokens adapted for TaskOra */
+.bg-wellness-card {
+  background: var(--to-surface);
+  color: var(--to-text);
+}
+.border-wellness-sand {
+  border-color: var(--to-border);
+}
+.text-wellness-dark {
+  color: var(--to-text);
+}
+.text-wellness-sage {
+  color: var(--to-muted);
+}
+.bg-wellness-sageLight\/50 {
+  background: var(--to-surface-2);
+}
+.bg-wellness-dark {
+  background: #f97316;
+}

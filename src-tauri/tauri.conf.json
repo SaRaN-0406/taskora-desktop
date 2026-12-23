@@ -1,0 +1,88 @@
+{
+  "$schema": "https://schema.schema.tauri.app/config/2",
+  "productName": "Chronos",
+  "version": "1.0.0",
+  "identifier": "com.chronos.desktop",
+  "build": {
+    "beforeDevCommand": "npm run dev",
+    "devUrl": "http://localhost:1420",
+    "beforeBuildCommand": "npm run build",
+    "frontendDist": "../dist"
+  },
+  "app": {
+    "windows": [
+      {
+        "label": "main",
+        "title": "Chronos",
+        "url": "/?window=main",
+        "width": 1200,
+        "height": 800,
+        "minWidth": 960,
+        "minHeight": 640,
+        "center": true,
+        "decorations": false,
+        "transparent": false,
+        "visible": true,
+        "resizable": true
+      },
+      {
+        "label": "widget-calendar",
+        "title": "Chronos Calendar Widget",
+        "url": "/?window=widget-calendar",
+        "width": 292,
+        "height": 268,
+        "x": 1580,
+        "y": 24,
+        "decorations": false,
+        "transparent": true,
+        "skipTaskbar": true,
+        "resizable": false,
+        "shadow": false,
+        "alwaysOnBottom": true,
+        "visible": true
+      },
+      {
+        "label": "widget-tasks",
+        "title": "Chronos Tasks Widget",
+        "url": "/?window=widget-tasks",
+        "width": 292,
+        "height": 300,
+        "x": 1580,
+        "y": 308,
+        "decorations": false,
+        "transparent": true,
+        "skipTaskbar": true,
+        "resizable": false,
+        "shadow": false,
+        "alwaysOnBottom": true,
+        "visible": true
+      },
+      {
+        "label": "quick-add",
+        "title": "Chronos Quick Add",
+        "url": "/?window=quick-add",
+        "width": 620,
+        "height": 150,
+        "center": true,
+        "decorations": false,
+        "transparent": true,
+        "skipTaskbar": true,
+        "resizable": false,
+        "shadow": false,
+        "alwaysOnTop": true,
+        "visible": false
+      }
+    ],
+    "security": {
+      "csp": null
+    }
+  },
+  "bundle": {
+    "active": true,
+    "targets": "all",
+    "icon": [
+      "icons/icon.png",
+      "icons/icon.ico"
+    ]
+  }
+}
